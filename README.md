@@ -44,7 +44,7 @@
 1. **克隆项目**
 
 ```bash
-git clone https://github.com/yourusername/werewolves-game-viewer.git
+https://github.com/moonloveforever/werewolves-game-viewer.git
 cd werewolves-game-viewer
 ```
 
@@ -204,8 +204,8 @@ docker run -p 8080:8080 werewolves-game-viewer
 ## 联系方式
 
 - 项目维护者: zxl
-- 邮箱: <zxl@example.com>
-- 项目地址: <https://github.com/yourusername/werewolves-game-viewer>
+- 邮箱: <975378524@qq.com>
+- 项目地址: <https://github.com/moonloveforever/werewolves-game-viewer.git>
 
 ## 鸣谢
 
