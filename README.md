@@ -9,6 +9,7 @@
 ### 后端
 
 - **Java 15**
+- AgentScope-java - 智能体和LLM管理
 - **Maven** - 项目构建和依赖管理
 - **Jetty** - Web服务器和WebSocket支持
 - **Reactor** - 响应式编程库
