@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="狼人杀游戏实时观看平台">
+    <meta name="keywords" content="狼人杀,游戏,实时观看">
+    <meta name="robots" content="index, follow">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="theme-color" content="#5a3d8f">
+    <title>狼人杀游戏 - 实时观看</title>
+    
+    <!-- 预连接到WebSocket服务器 -->
+    <link rel="preconnect" href="//${window.location.host}" id="websocket-preconnect">
+    <script>
+        // 动态设置预连接链接
+        document.addEventListener('DOMContentLoaded', function() {
+            const preconnectLink = document.getElementById('websocket-preconnect');
+            if (preconnectLink) {
+                preconnectLink.href = '//' + window.location.host;
+            }
+        });
+    </script>
+    
+    <!-- 预加载关键CSS -->
+    <link rel="preload" href="style.css" as="style">
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- 延迟加载非关键JavaScript -->
+    <script defer src="app.js"></script>
+</head>
+<body>
+    <div class="loading-overlay" id="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>正在加载狼人杀游戏...</p>
+        </div>
+    </div>
+    
+    <div class="welcome-overlay" id="welcome-overlay">
+        <div class="welcome-content">
+            <h2>🐺 狼人杀游戏</h2>
+            <p class="welcome-subtitle">欢迎来到狼人杀游戏实时观看平台</p>
+            
+            <div class="welcome-sections">
+                <div class="welcome-section">
+                    <h3>游戏规则</h3>
+                    <ul>
+                        <li>游戏分为狼人和好人两个阵营</li>
+                        <li>狼人每晚可以杀害一名玩家</li>
+                        <li>好人阵营包括村民、预言家、女巫和猎人</li>
+                        <li>预言家每晚可以查验一名玩家的身份</li>
+                        <li>女巫有一瓶解药和一瓶毒药</li>
+                        <li>猎人死亡时可以开枪带走一名玩家</li>
+                        <li>白天所有玩家进行发言和投票</li>
+                        <li>得票最多的玩家将被淘汰</li>
+                    </ul>
+                </div>
+                
+                <div class="welcome-section">
+                    <h3>角色说明</h3>
+                    <ul>
+                        <li><strong>狼人</strong>：每晚杀害一名玩家</li>
+                        <li><strong>村民</strong>：没有特殊能力，通过发言和投票找出狼人</li>
+                        <li><strong>预言家</strong>：每晚可以查验一名玩家的身份</li>
+                        <li><strong>女巫</strong>：拥有解药和毒药，每晚可以使用一瓶</li>
+                        <li><strong>猎人</strong>：死亡时可以开枪带走一名玩家</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <button id="start-watching" class="start-button">开始观看</button>
+        </div>
+    </div>
+    
+    <div class="container">
+        <header class="header">
+            <div class="header-content">
+                <h1 class="game-title">🐺 狼人杀游戏</h1>
+                <div class="game-status">
+                    <span id="round" class="status-item">第 0 轮</span>
+                    <span id="phase" class="status-item">等待开始...</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <section class="players-section">
+                <div class="section-header">
+                    <h2>玩家状态</h2>
+                </div>
+                <div id="players-grid" class="players-grid"></div>
+            </section>
+
+            <section class="log-section">
+                <div class="section-header">
+                    <h2>游戏日志</h2>
+                    <div class="log-controls">
+                        <div class="log-filters">
+                            <button class="filter-button active" data-filter="all">全部</button>
+                            <button class="filter-button" data-filter="moderator">主持人</button>
+                            <button class="filter-button" data-filter="player">玩家</button>
+                            <button class="filter-button" data-filter="system">系统</button>
+                            <button class="filter-button" data-filter="error">错误</button>
+                        </div>
+                        <button id="clear-log" class="section-action">清空日志</button>
+                    </div>
+                </div>
+                <div id="game-log" class="game-log"></div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="connection-status">
+                    <span id="connection-status">未连接</span>
+                </div>
+                <div class="copyright">
+                    &copy; 2026 狼人杀游戏 - 实时观看
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
